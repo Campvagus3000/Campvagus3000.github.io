@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.campvagus3000.twa",
-        "sha256_cert_fingerprints": ["17:83:BD:F7:A5:74:7E:A4:0D:62:B8:76:F6:7E:B1:47:33:1F:F1:73:BF:7F:93:9B:D0:4A:87:FA:AD:E4:96:33"]
-      }
-    }]
