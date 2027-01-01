@@ -413,6 +413,7 @@ input[type=date].inp,input[type=time].inp{color-scheme:dark}
 .frow .star.on .ic{fill:currentColor}
 .frow .nowpill{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:800;color:#5fe8b0;background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.4);padding:2px 8px;border-radius:14px;flex:none;animation:pulse 2.2s ease-in-out infinite}
 .frow .trpill{display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;color:#ffc46b;background:rgba(255,176,46,.1);border:1px solid rgba(255,176,46,.35);padding:2px 8px;border-radius:14px;flex:none}
+.frow .axpill{display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;color:#9adcff;background:rgba(69,196,255,.1);border:1px solid rgba(69,196,255,.35);padding:2px 8px;border-radius:14px;flex:none}
 .sp-name{font-style:italic;font-family:var(--disp);font-weight:800;font-size:20px;line-height:1.2}
 .sp-gen{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--c);background:var(--c1);border:1px solid var(--c2);padding:4px 11px;border-radius:20px;margin-top:8px}
 .sp-win{font-size:13.5px;color:var(--tx2);line-height:1.55;margin:12px 0 14px;padding:11px 13px;background:var(--bg1);border:1px dashed var(--line2);border-radius:12px}
@@ -499,7 +500,7 @@ body.hasbulk .toasts{bottom:calc(var(--tabh) + var(--sab) + 74px)}
 <script>
 (function(){
 'use strict';
-var BUILD=7;
+var BUILD=8;
 var D=document;
 function $(s){return D.querySelector(s);}
 function $$(s){return Array.prototype.slice.call(D.querySelectorAll(s));}
@@ -537,7 +538,7 @@ function ic(n,s){s=s||18;var st=(n==='ant'||n==='flight')?'stroke="currentColor"
 function antArt(){return '<svg width="100%" viewBox="0 0 64 40" aria-hidden="true"><use href="#ant"/></svg>';}
 function wantArt(){return '<svg width="100%" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#want"/></svg>';}
 
-var GEN={Camponotus:'#ffb02e',Lasius:'#45c4ff',Formica:'#8b7bff',Messor:'#3ddc97',Pogonomyrmex:'#ff5c5c',Tetramorium:'#e879f9',Acromyrmex:'#a3e635',Myrmica:'#ff8a5c',Temnothorax:'#ffd166',Leptothorax:'#ffd166',Myrmecina:'#c9b8ff',Ponera:'#c9b8ff',Cataglyphis:'#ff5c5c',Pheidole:'#e879f9',Solenopsis:'#ff8a5c',Crematogaster:'#f472b6',Tapinoma:'#2dd4bf',Dolichoderus:'#2dd4bf',Proformica:'#a3e635',Anergates:'#f0abfc',Strongylognathus:'#f0abfc',Teleutomyrmex:'#f0abfc',Harpagoxenus:'#f0abfc',Epimyrma:'#f0abfc',Chalepoxenus:'#f0abfc',Formicoxenus:'#f0abfc',Rossomyrmex:'#f0abfc'};
+var GEN={Camponotus:'#ffb02e',Lasius:'#45c4ff',Formica:'#8b7bff',Messor:'#3ddc97',Pogonomyrmex:'#ff5c5c',Tetramorium:'#e879f9',Acromyrmex:'#a3e635',Myrmica:'#ff8a5c',Temnothorax:'#ffd166',Leptothorax:'#ffd166',Myrmecina:'#c9b8ff',Ponera:'#c9b8ff',Cataglyphis:'#ff5c5c',Pheidole:'#e879f9',Solenopsis:'#ff8a5c',Crematogaster:'#f472b6',Tapinoma:'#2dd4bf',Dolichoderus:'#2dd4bf',Proformica:'#a3e635',Strongylognathus:'#f0abfc',Harpagoxenus:'#f0abfc',Formicoxenus:'#f0abfc',Rossomyrmex:'#f0abfc'};
 var PAL=['#ffb02e','#45c4ff','#3ddc97','#ff5c5c','#e879f9','#8b7bff','#a3e635','#ff9f43'];
 var ST={active:{l:'Активна',c:'s-active',i:'sun'},semiclaustral:{l:'Полуклаустральное основание',c:'s-founding',i:'honey'},claustral:{l:'Клаустральное основание',c:'s-claustral',i:'egg'},diapause:{l:'Зимовка',c:'s-diapause',i:'snow'},quarantine:{l:'Карантин',c:'s-quarantine',i:'shield'}};
 var SG={tube:'Пробирка',form:'Формикарий',arena:'Формикарий + арена'};
@@ -547,157 +548,162 @@ var FT={Messor:'семенная смесь + гаммарус',Pogonomyrmex:'с
 var BV=[{id:'v-all',n:'Все колонии',b:1,f:{}},{id:'v-due',n:'Кормить сегодня',b:1,f:{due:1}},{id:'v-diap',n:'На зимовке',b:1,f:{status:'diapause'}},{id:'v-semi',n:'Полуклаустральные',b:1,f:{status:'semiclaustral'}},{id:'v-clau',n:'Клаустральные',b:1,f:{status:'claustral'}}];
 var TC={ok:'#3ddc97',info:'#45c4ff',warn:'#ffb02e',bad:'#ff5c5c'};
 
-/* ===== FLIGHT CALENDAR DATA · РФ и СНГ ===== */
+/* ===== FLIGHT CALENDAR · РФ и СНГ + популярные виды из содержания =====
+   Окна сверены по таблице лёта для России (muravdom.ru), реестрам
+   AntScout / AntFlights и карточкам antkeeping.info.
+   «ориентировочно» = точных наблюдений нет, окно по родственным видам. */
 var MON=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
 var MONF=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 var MONL=['Я','Ф','М','А','М','И','И','А','С','О','Н','Д'];
 var FLIGHTS=[
-['Lasius niger','конец июня – август, пик июль, вечер 18–21',224],
-['Lasius flavus','август – сентябрь, вечер',384],
-['Lasius platythorax','июнь – июль, вечер',96],
-['Lasius alienus','июль – август, день/вечер',192],
-['Lasius umbratus','июль – август, вечер',192],
-['Lasius fuliginosus','июнь – июль, тёплый влажный вечер',96],
-['Lasius brunneus','май – июнь, вечер',48],
-['Lasius emarginatus','июнь – июль, вечер',96],
-['Lasius psammophilus','июнь – июль, вечер',96],
-['Lasius distinguendus','июнь – июль, вечер',96],
-['Lasius aphidicola','июнь – июль, вечер',96],
-['Lasius paralienus','июль – август, вечер',192],
-['Lasius bombycina','июль, вечер',64],
-['Lasius mixtus','июнь – июль, вечер',96],
-['Lasius claviger','июнь – июль, вечер',96],
-['Lasius grandis','июнь – июль, вечер',96],
-['Lasius jensi','июнь – июль, вечер',96],
-['Lasius bicornis','июнь – июль, вечер',96],
-['Lasius orientalis','июнь – июль, вечер',96],
-['Lasius sakagamii','июнь – июль, вечер',96],
-['Lasius meridionalis','июнь – июль, вечер',96],
-['Lasius neglectus','июль – август, вечер',192],
-['Lasius rabaudi','июнь – июль, вечер',96],
-['Lasius lasioides','июнь – июль, вечер',96],
-['Formica fusca','май – июнь, вечер',48],
-['Formica cunicularia','июнь, вечер',32],
-['Formica cinerea','май – июнь, день',48],
-['Formica gagates','май – июнь, вечер',48],
-['Formica lemani','июнь – июль, вечер',96],
-['Formica rufa','май – июнь, тёплый день',48],
-['Formica polyctena','май – июнь, тёплый день',48],
-['Formica pratensis','май – июнь, тёплый день',48],
-['Formica lugubris','май – июнь, тёплый день',48],
-['Formica aquilonia','май – июнь, тёплый день',48],
-['Formica sanguinea','июнь – июль, вечер',96],
-['Formica exsecta','июнь – июль, тёплый день',96],
-['Formica corsica','июнь – июль',96],
-['Formica candida','июнь – июль, тёплый день',96],
-['Formica uralensis','июнь – июль, тёплый день',96],
-['Formica pressilabris','июнь – июль, тёплый день',96],
-['Formica foreli','июнь – июль, тёплый день',96],
-['Formica manchu','июнь – июль, тёплый день',96],
-['Formica truncorum','июнь – июль, тёплый день',96],
-['Formica transcaucasica','май – июнь, тёплый день',48],
-['Formica forsslundi','июнь – июль, тёплый день',96],
-['Formica subpilosa','июнь – июль, тёплый день',96],
-['Formica fennica','июнь – июль, тёплый день',96],
-['Camponotus ligniperda','май – июнь, вечер',48],
-['Camponotus herculeanus','май – июнь, вечер',48],
-['Camponotus piceus','июнь – июль, вечер',96],
-['Camponotus fallax','июнь – июль, вечер',96],
-['Camponotus aethiops','июнь – август, вечер',224],
-['Camponotus vagus','май – июнь, вечер',48],
-['Camponotus cruentatus','июнь – июль, вечер',96],
-['Camponotus ionius','июнь – июль, вечер',96],
-['Camponotus chromaiodes','май – июнь, вечер',48],
-['Camponotus campestris','июнь – июль, вечер',96],
-['Camponotus sylvaticus','июнь – июль, вечер',96],
-['Camponotus japonicus','июнь – июль, вечер',96],
-['Camponotus kiusiuensis','июнь – июль, вечер',96],
-['Camponotus atrox','июнь – июль, вечер',96],
-['Camponotus turkestanus','июнь – июль, вечер',96],
-['Camponotus turkestanicus','июнь – июль, вечер',96],
-['Camponotus nitidus','июнь – июль, вечер',96],
-['Camponotus tricolor','июнь – июль, вечер',96],
-['Camponotus fedtschenkoi','июнь – июль, вечер',96],
-['Camponotus dolendus','июнь – июль, вечер',96],
-['Messor structor','июль – сентябрь, тёплый день',448],
-['Messor barbarus','сентябрь – ноябрь, тёплый влажный день',1792],
-['Messor capitatus','октябрь – ноябрь, тёплый влажный день',1536],
-['Messor minor','сентябрь – октябрь, тёплый день',768],
-['Messor wasmanni','сентябрь – октябрь',768],
-['Messor aciculatus','май – июнь',48],
-['Messor denticulatus','июль – август',192],
-['Messor semirufus','июль – август',192],
-['Messor caucasicus','июль – август',192],
-['Messor striaticeps','июль – август',192],
-['Messor turcomanicus','июль – август',192],
-['Tetramorium caespitum','июнь – август, жаркий день',224],
-['Tetramorium impurum','июнь – август, жаркий день',224],
-['Tetramorium chefketi','июнь – июль',96],
-['Tetramorium bicarinatum','тропики, круглый год после дождя',4095,1],
-['Tetramorium semilaeve','июнь – июль, жаркий день',96],
-['Tetramorium ferox','июнь – июль, жаркий день',96],
-['Myrmica rubra','июль – август, влажный вечер',192],
-['Myrmica scabrinodis','август – сентябрь, день',384],
-['Myrmica ruginodis','июль – сентябрь, вечер/ночь',448],
-['Myrmica sabuleti','июль – август, тёплый день',192],
-['Myrmica schencki','июль – август',192],
-['Myrmica lonae','июль – август',192],
-['Myrmica rugulosa','август, вечер',128],
-['Myrmica gallienii','июль – август',192],
-['Myrmica specioides','июль – август',192],
-['Myrmica lobicornis','июль – август',192],
-['Myrmica hirsuta','июль – август',192],
-['Myrmica pinetorum','июль – август',192],
-['Myrmica koreni','июль – август',192],
-['Myrmica vandeli','июль – август',192],
-['Myrmica karavajevi','июль – август',192],
-['Myrmica stangeana','июль – август',192],
-['Myrmica tulinae','июль – август',192],
-['Myrmica spatulata','июль – август',192],
-['Temnothorax nylanderi','июнь – июль, тёплый день',96],
-['Temnothorax unifasciatus','июнь – июль, тёплый день',96],
-['Temnothorax interruptus','июнь – июль, тёплый день',96],
-['Temnothorax crassispinus','июнь – июль, тёплый день',96],
-['Temnothorax nassonovi','июнь – июль, тёплый день',96],
-['Temnothorax angustulus','июнь – июль, тёплый день',96],
-['Temnothorax gredleri','июнь – июль, тёплый день',96],
-['Temnothorax jailensis','июнь – июль, тёплый день',96],
-['Temnothorax tauricus','июнь – июль, тёплый день',96],
-['Leptothorax acervorum','июнь – июль',96],
-['Myrmecina graminicola','июнь – июль, вечер',96],
-['Ponera coarctata','июнь – июль, вечер',96],
-['Anergates atratulus','июль, спаривание в гнезде хозяина',64],
-['Cataglyphis aenescens','июнь – июль, самый жаркий полдень',96],
-['Cataglyphis nodus','июнь – июль, полдень',96],
-['Cataglyphis viaticoides','июнь – июль, полдень',96],
-['Cataglyphis pallida','июнь – июль, полдень',96],
-['Pheidole pallidula','июль – сентябрь, тёплый вечер',448],
-['Solenopsis fugax','июль – август, тёплый день',192],
-['Crematogaster scutellaris','июль – август, вечер',192],
-['Tapinoma erraticum','июнь – июль, тёплый день',96],
-['Dolichoderus quadripunctatus','июнь – июль, вечер',96],
-['Dolichoderus taschenbergi','июнь – июль',96],
-['Strongylognathus testaceus','июнь – июль, паразит Tetramorium',96],
-['Strongylognathus huberi','июнь – июль, паразит Tetramorium',96],
-['Teleutomyrmex schneideri','июнь – июль, паразит Tetramorium',96],
-['Harpagoxenus sublaevis','июнь – июль, паразит Leptothorax',96],
-['Epimyrma kraussei','июнь – июль, паразит Myrmica',96],
-['Chalepoxenus kutteri','июнь – июль, паразит Tetramorium',96],
-['Formicoxenus nitidulus','июнь – июль, паразит Formica',96],
-['Formicoxenus provancheri','июнь – июль, паразит Formica',96],
-['Formicoxenus hirticornis','июнь – июль, паразит Formica',96],
-['Formicoxenus ubrimaris','июнь – июль, паразит Formica',96],
-['Formicoxenus ketzkhoveli','июнь – июль, паразит Formica',96],
-['Rossomyrmex minuchae','июнь – июль, паразит Proformica',96],
-['Proformica epinotalis','июнь – июль',96],
-['Proformica nasuta','июнь – июль',96],
-['Proformica longiseta','июнь – июль',96],
-['Proformica kuznetsovi','июнь – июль',96],
-['Proformica procerula','июнь – июль',96],
-['Proformica korbi','июнь – июль',96]
+['Lasius niger','июнь–сентябрь, пик июль, вечер 17–21, духота',480],
+['Lasius platythorax','июнь–август, день 15–17, тепло',224],
+['Lasius flavus','июль–октябрь, пик август, вечер 16–18',960],
+['Lasius alienus','июль–сентябрь, день/вечер',448],
+['Lasius brunneus','май–июль, день 12–14, духота',112],
+['Lasius emarginatus','июнь–август, вечер 15–24',224],
+['Lasius psammophilus','июль–август, день 15–17',192],
+['Lasius paralienus','август–октябрь',896],
+['Lasius japonicus','июль–август · Дальний Восток, Япония',192],
+['Lasius sakagamii','ориентировочно июль–август · Япония',192],
+['Lasius orientalis','ориентировочно июль–август · Дальний Восток',192],
+['Lasius neglectus','ориентировочно июль–август; инвазивный, лёт отмечают редко',192],
+['Lasius umbratus','июнь–сентябрь, пик июль–август, вечер · паразит Lasius',480],
+['Lasius mixtus','июль–сентябрь, вечер · паразит Lasius',448],
+['Lasius meridionalis','июнь–сентябрь, день 12–22 · паразит Lasius',480],
+['Lasius distinguendus','июль–сентябрь · паразит Lasius',448],
+['Lasius fuliginosus','май–август, пик июнь, тёплый влажный вечер · паразит Lasius',240],
+['Formica fusca','июнь–август, пик июль–август',224],
+['Formica lemani','июнь–сентябрь',480],
+['Formica cinerea','июнь–август, пик июль, день',224],
+['Formica cunicularia','июнь–август, утро 9–11',224],
+['Formica rufibarbis','июнь–сентябрь, день 15–16',480],
+['Formica gagates','июнь–август',224],
+['Formica picea','август–сентябрь · болотный вид',384],
+['Formica gagatoides','август–сентябрь',384],
+['Formica cinereofusca','июль–сентябрь, пик август',448],
+['Formica subpilosa','июнь–июль',96],
+['Formica candida','ориентировочно июнь–июль · болотные виды',96],
+['Formica fennica','ориентировочно июль–август',192],
+['Formica transcaucasica','ориентировочно май–июнь · Кавказ, Закавказье',48],
+['Formica corsica','ориентировочно июнь–июль · эндемик Корсики',96],
+['Formica rufa','апрель–июнь, пик май, день 11–17, духота · паразит Serviformica',56],
+['Formica polyctena','апрель–июнь, пик май, день 11–17 · паразит Serviformica',56],
+['Formica pratensis','апрель–сентябрь, два пика: май и август, день 7–14 · паразит Serviformica',504],
+['Formica aquilonia','ориентировочно май–июнь · паразит Serviformica',48],
+['Formica lugubris','ориентировочно май–июнь · паразит Serviformica',48],
+['Formica exsecta','июнь–август, пик август · паразит Serviformica',224],
+['Formica truncorum','июнь–август, день 11–13 · паразит Serviformica',224],
+['Formica pressilabris','июнь–август · паразит Serviformica',224],
+['Formica uralensis','июнь–август · паразит Serviformica',224],
+['Formica forsslundi','июль · паразит Serviformica',64],
+['Formica foreli','июль–август · паразит Serviformica',192],
+['Formica manchu','ориентировочно июль–август, Сибирь–Монголия · паразит Serviformica',192],
+['Formica sanguinea','июнь–август, пик июль, рабовладелец · паразит Formica',224],
+['Camponotus ligniperda','май–август, пик июнь, вечер 15–18',240],
+['Camponotus herculeanus','май–июль, пик июнь, вечер 17–19',112],
+['Camponotus vagus','апрель–июнь, пик май, день 11–15',56],
+['Camponotus fallax','апрель–июнь, вечер 16–17',56],
+['Camponotus piceus','май–июль',112],
+['Camponotus aethiops','июнь–август, вечер',224],
+['Camponotus lateralis','апрель–июнь, вечер 16–18',56],
+['Camponotus saxatilis','май–июнь · Сибирь, Дальний Восток',48],
+['Camponotus sachalinensis','май–август, пик июнь–август · Сахалин, Дальний Восток',240],
+['Camponotus japonicus','май–июль, пик май–июнь, вечер · Дальний Восток, Япония',112],
+['Camponotus kiusiuensis','ориентировочно май–июль · Япония',112],
+['Camponotus atrox','ориентировочно май–июль · Корея, Япония',112],
+['Camponotus cruentatus','май–июль, пик июнь–июль · Средиземноморье',112],
+['Camponotus sylvaticus','июнь–август · Средиземноморье',224],
+['Camponotus ionius','ориентировочно июнь–июль · Греция',96],
+['Camponotus fedtschenkoi','апрель · Средняя Азия',8],
+['Camponotus turkestanus','апрель–июнь · Средняя Азия',56],
+['Camponotus turkestanicus','апрель–май · Средняя Азия',24],
+['Camponotus lameerei','апрель–июнь, пик апрель–май · Средняя Азия',56],
+['Colobopsis truncata','июль–август, пик июль · в старых таблицах Camponotus truncatus',192],
+['Messor structor','март–май, пик апрель, день около 15:00, первый прогрев до 20 °C',28],
+['Messor denticulatus','март · Средняя Азия, Закавказье',4],
+['Messor aralocaspius','март · Приаралье, Средняя Азия',4],
+['Messor aciculatus','апрель–май, день · Дальний Восток, Япония',24],
+['Messor barbarus','сентябрь–ноябрь, пик октябрь, день 12–16 · Иберия',1792],
+['Messor capitatus','сентябрь–ноябрь, пик сентябрь–октябрь · Западное Средиземноморье',1792],
+['Messor wasmanni','сентябрь–ноябрь · Италия, Балканы',1792],
+['Messor minor','ориентировочно сентябрь–октябрь · Канары, Северная Африка',768],
+['Tetramorium caespitum','май–сентябрь, пик июнь–август, жаркий день 10–12',496],
+['Tetramorium impurum','июнь–октябрь, пик июль–август',992],
+['Tetramorium semilaeve','июль–август, жаркий день · Средиземноморье',192],
+['Tetramorium ferox','май–июль, пик май–июнь',112],
+['Tetramorium chefketi','ориентировочно июнь–июль · степи Восточной Европы и Кавказа',96],
+['Tetramorium tsushimae','июнь–июль · Дальний Восток, Япония',96],
+['Tetramorium bicarinatum','тропики: круглый год после дождя, в неволе в любое время',4095,1],
+['Tetramorium atratulum','июнь–август, инквилин (бывш. Anergates atratulus) · паразит Tetramorium',224],
+['Tetramorium schneideri','ориентировочно июнь–июль, инквилин (бывш. Teleutomyrmex schneideri) · паразит Tetramorium',96],
+['Myrmica rubra','июль–октябрь, пик август–сентябрь, влажный вечер',960],
+['Myrmica ruginodis','июль–сентябрь, вечер/ночь',448],
+['Myrmica scabrinodis','июль–октябрь, пик август–сентябрь, день',960],
+['Myrmica sabuleti','июль–сентябрь, тёплый день',448],
+['Myrmica schencki','июль–август',192],
+['Myrmica rugulosa','август–октябрь, вечер',896],
+['Myrmica gallienii','август–октябрь',896],
+['Myrmica lonae','июль–сентябрь',448],
+['Myrmica specioides','июль–сентябрь',448],
+['Myrmica lobicornis','июль–сентябрь',448],
+['Myrmica vandeli','июль–сентябрь',448],
+['Myrmica tulinae','ориентировочно июль–август · Кавказ, Турция, Европа',192],
+['Myrmica stangeana','ориентировочно июль–август · степи Восточной Европы и Средней Азии',192],
+['Myrmica karavajevi','июль–сентябрь, инквилин · паразит Myrmica',448],
+['Myrmica hirsuta','август–сентябрь, инквилин · паразит Myrmica',384],
+['Temnothorax nylanderi','июль–сентябрь, тёплый день',448],
+['Temnothorax crassispinus','июль–сентябрь',448],
+['Temnothorax unifasciatus','июнь–сентябрь, пик июль–август',480],
+['Temnothorax interruptus','июнь–сентябрь',480],
+['Temnothorax tuberum','июль–август',192],
+['Temnothorax parvulus','июнь',32],
+['Temnothorax angustulus','ориентировочно июнь–август',224],
+['Temnothorax gredleri','ориентировочно июнь–август',224],
+['Temnothorax nassonovi','ориентировочно июнь–июль',96],
+['Temnothorax jailensis','ориентировочно июнь–июль · Крым',96],
+['Temnothorax tauricus','ориентировочно июнь–июль · Крым',96],
+['Temnothorax kraussei','ориентировочно июнь–июль (бывш. Epimyrma kraussei) · паразит Temnothorax',96],
+['Temnothorax kutteri','ориентировочно июнь–июль (бывш. Chalepoxenus kutteri) · паразит Temnothorax',96],
+['Leptothorax acervorum','июнь–сентябрь, пик июнь–июль',480],
+['Leptothorax muscorum','апрель–июнь, пик май',56],
+['Aphaenogaster subterranea','июль–сентябрь, пик август, вечер',448],
+['Manica rubida','май–сентябрь, пик июль–август',496],
+['Myrmecina graminicola','август–октябрь, вечер',896],
+['Ponera coarctata','август–сентябрь, вечер',384],
+['Plagiolepis pallescens','май–июнь',48],
+['Monomorium barbatulum','март–май, пик апрель · Средняя Азия',28],
+['Solenopsis fugax','август–октябрь, пик сентябрь, тёплый день',896],
+['Pheidole pallidula','июнь–август, тёплый вечер',224],
+['Pheidole fervida','июль–сентябрь, пик август · Дальний Восток',448],
+['Cataglyphis aenescens','май–август, пик июнь, самый жаркий полдень 15–17',240],
+['Cataglyphis nodus','май–июль, полдень',112],
+['Cataglyphis emeryi','май–июнь, пик май · Средняя Азия',48],
+['Cataglyphis foreli','май–июнь · Средняя Азия',48],
+['Cataglyphis setipes','май–июнь · Средняя Азия',48],
+['Cataglyphis pallida','ориентировочно май–июль, полдень',112],
+['Crematogaster scutellaris','август–ноябрь, пик сентябрь–октябрь, вечер · Средиземноморье',1920],
+['Crematogaster schmidti','апрель–июнь и сентябрь–ноябрь, день 14–17 · Кавказ, Балканы',1848],
+['Crematogaster subdentata','июнь–июль, пик июль · Средняя Азия',96],
+['Crematogaster matsumurai','сентябрь · Япония',256],
+['Crematogaster osakensis','сентябрь · Япония',256],
+['Tapinoma erraticum','май–июль, тёплый день',112],
+['Tapinoma karavaievi','апрель–июнь, пик май · Средняя Азия',56],
+['Dolichoderus quadripunctatus','июнь–сентябрь, пик июль–август, вечер',480],
+['Polyergus rufescens','июль–сентябрь, день, рабовладелец · паразит Formica',448],
+['Strongylognathus testaceus','июнь–август · паразит Tetramorium',224],
+['Strongylognathus huberi','ориентировочно июнь–июль · паразит Tetramorium',96],
+['Harpagoxenus sublaevis','июль–август, вечер 19–21 · паразит Leptothorax',192],
+['Formicoxenus nitidulus','июль–август, гость гнёзд · паразит Formica',192],
+['Rossomyrmex minuchae','ориентировочно июнь–июль, рабовладелец, Испания · паразит Proformica',96],
+['Proformica epinotalis','ориентировочно июнь–июль · Средняя Азия, Казахстан',96],
+['Proformica nasuta','ориентировочно июнь–июль · Казахстан, Средняя Азия',96],
+['Proformica longiseta','ориентировочно июнь–июль · горы Испании',96],
+['Proformica korbi','ориентировочно июнь–июль · Кавказ, Средняя Азия',96]
 ];
-var PARASITE={Anergates:1,Strongylognathus:1,Teleutomyrmex:1,Harpagoxenus:1,Epimyrma:1,Chalepoxenus:1,Formicoxenus:1,Rossomyrmex:1};
-var CLAUSTRAL={Lasius:1,Camponotus:1,Formica:1,Messor:1,Tetramorium:1,Crematogaster:1,Pheidole:1,Cataglyphis:1,Tapinoma:1,Dolichoderus:1,Proformica:1};
+var PARASITE={Strongylognathus:1,Harpagoxenus:1,Formicoxenus:1,Rossomyrmex:1,Polyergus:1};
+var CLAUSTRAL={Lasius:1,Camponotus:1,Colobopsis:1,Formica:1,Messor:1,Tetramorium:1,Crematogaster:1,Pheidole:1,Cataglyphis:1,Tapinoma:1,Dolichoderus:1,Proformica:1,Plagiolepis:1,Monomorium:1,Solenopsis:1};
+GEN.Colobopsis='#ffb02e';GEN.Aphaenogaster='#ff9f43';GEN.Manica='#ff8a5c';GEN.Monomorium='#ff8a5c';GEN.Plagiolepis='#2dd4bf';GEN.Polyergus='#f0abfc';
 function fGenus(f){return f[0].split(' ')[0];}
 function fHue(f){return GEN[fGenus(f)]||'#c2b195';}
 function fHas(f,m){return (f[2]>>(m-1))&1;}
@@ -706,6 +712,8 @@ function curMonth(){return new Date().getMonth()+1;}
 function flyNow(){var m=curMonth();return FLIGHTS.map(function(f,i){return{f:f,i:i};}).filter(function(x){return !x.f[3]&&fHas(x.f,m);});}
 function seasonBounds(){var a=13,b=0;FLIGHTS.forEach(function(f){if(f[3])return;for(var m=1;m<=12;m++)if(fHas(f,m)){if(m<a)a=m;if(m>b)b=m;}});return[a,b];}
 function fHost(f){var m=/паразит (.+)$/.exec(f[1]);return m?m[1]:null;}
+function isParasite(f){return !!PARASITE[fGenus(f)]||/паразит /.test(f[1]);}
+function isApprox(f){return f[1].indexOf('ориентировочно')===0;}
 
 var KEY='myrmekarium.mobile.v1',OLD='myrmekarium.v1';
 var S=null,storage=true,warned=false;
@@ -1048,10 +1056,10 @@ function viewFlight(){
 var cm=curMonth(),now=flyNow(),sb=seasonBounds();
 var genera={};FLIGHTS.forEach(function(f){genera[fGenus(f)]=1;});
 var gl=Object.keys(genera).sort();
-var genusCount=gl.length,seasonCount=FLIGHTS.filter(function(f){return !f[3];}).length;
+var genusCount=gl.length;
 var vis=flightVisible();
 var h='<section class="season '+rv()+'" style="'+rd(0)+'"><div class="sk">Nuptial flights · РФ и СНГ</div><h1>Календарь <em>лёта</em></h1>';
-h+='<p>'+(now.length?('В '+MONF[cm-1].toLowerCase()+'е летает <b>'+now.length+'</b> '+plural(now.length,'вид','вида','видов')+' — самое время искать маток.'):(MONF[cm-1]+' · в средней полосе лёт закрыт. Сезон откроется в <b>'+MONF[sb[0]-1].toLowerCase()+'е</b>.'))+' Окна ориентировочные: ±2–4 недели по широте, решает погода — жара, духота, гроза.</p>';
+h+='<p>'+(now.length?('В '+MONF[cm-1].toLowerCase()+'е летает <b>'+now.length+'</b> '+plural(now.length,'вид','вида','видов')+' — самое время искать маток.'):(MONF[cm-1]+' · в средней полосе лёт закрыт. Сезон откроется в <b>'+MONF[sb[0]-1].toLowerCase()+'е</b>.'))+' Окна ориентировочные: ±2–4 недели по широте, решает погода — жара, духота, гроза. «≈» — окно примерное, по родственным видам.</p>';
 h+='<div class="smeta"><span class="smi"><b>'+FLIGHTS.length+'</b> видов</span><span class="smi"><b>'+genusCount+'</b> родов</span><span class="smi">сезон <b>'+MON[sb[0]-1]+'–'+MON[sb[1]-1]+'</b></span>'+(S.prefs.watch.length?'<span class="smi">★ <b>'+S.prefs.watch.length+'</b> под наблюдением</span>':'')+'</div>';
 h+='<svg class="wing" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#want"/></svg></section>';
 h+='<div class="tb"><div class="tbr"><div class="sw">'+ic('search',16)+'<input class="inp" id="fq" type="text" placeholder="Поиск вида: Lasius, Messor…" value="'+esc(U.f.q)+'" autocomplete="off">'+(U.f.q?'<button class="sx" data-act="fqx" aria-label="Очистить">'+ic('x',16)+'</button>':'')+'</div><button class="ib" data-act="flightCsv" aria-label="Скачать CSV" title="Скачать таблицу CSV">'+ic('dl',17)+'</button></div>';
@@ -1072,7 +1080,7 @@ function flightRow(f,i,k){
 var hue=fHue(f),cm=curMonth(),watched=isWatched(f[0]);
 var now=!f[3]&&fHas(f,cm);
 var h='<article class="frow '+rv()+(watched?' watched':'')+'" style="'+hv(hue)+rd(Math.min(k,8))+'" data-act="species" data-i="'+i+'" tabindex="0" role="button" aria-label="'+esc(f[0])+'">';
-h+='<div class="fh"><span class="fd"></span><span class="fn">'+esc(f[0])+'</span>'+(now?'<span class="nowpill"><span class="pd" style="width:5px;height:5px;border-radius:50%;background:currentColor"></span>летит</span>':'')+(f[3]?'<span class="trpill">тропики</span>':'')+'<button class="star '+(watched?'on':'')+'" data-act="watch" data-sp="'+esc(f[0])+'" aria-label="'+(watched?'Убрать из наблюдения':'Следить за видом')+'">'+ic('star',16)+'</button></div>';
+h+='<div class="fh"><span class="fd"></span><span class="fn">'+esc(f[0])+'</span>'+(now?'<span class="nowpill"><span class="pd" style="width:5px;height:5px;border-radius:50%;background:currentColor"></span>летит</span>':'')+(f[3]?'<span class="trpill">тропики</span>':'')+(isApprox(f)?'<span class="axpill">≈</span>':'')+'<button class="star '+(watched?'on':'')+'" data-act="watch" data-sp="'+esc(f[0])+'" aria-label="'+(watched?'Убрать из наблюдения':'Следить за видом')+'">'+ic('star',16)+'</button></div>';
 h+='<div class="fw">'+esc(f[1])+'</div>';
 h+=ftl(f[2],hue,U.f.month,false);
 return h+'</article>';}
@@ -1080,7 +1088,7 @@ function speciesForm(i){
 var f=FLIGHTS[i];if(!f)return conf('alert','Вид не найден','','Закрыть','closeModal','btn-g');
 var g=fGenus(f),hue=fHue(f),cm=curMonth(),watched=isWatched(f[0]);
 var now=!f[3]&&fHas(f,cm);
-var host=fHost(f),para=!!PARASITE[g];
+var host=fHost(f),para=isParasite(f);
 var h=mh('flight','Вид · '+g)+'<div class="mb" style="'+hv(hue)+'">';
 h+='<div class="sp-name">'+esc(f[0])+'</div>';
 h+='<span class="sp-gen">'+ic('ant',13)+esc(g)+' · '+FLIGHTS.filter(function(x){return fGenus(x)===g;}).length+' '+plural(FLIGHTS.filter(function(x){return fGenus(x)===g;}).length,'вид','вида','видов')+' в календаре</span>';
@@ -1090,13 +1098,14 @@ else if(now)h+='<div class="sp-status now">'+ic('flight',17)+'Летит сей�
 else h+='<div class="sp-status off">'+ic('snow',16)+'В '+MONF[cm-1].toLowerCase()+'е не летает</div>';
 h+='<div class="dsec"><h4>'+ic('cal',14)+'Годовая шкала · точка — текущий месяц</h4>'+ftl(f[2],hue,U.f.month,true)+'</div>';
 if(para)h+='<div class="sp-host">'+ic('alert',16)+'<span><b>Социальный паразит.</b> Самостоятельное основание невозможно — нужна колония-хозяин'+(host?' ('+esc(host)+')':'')+'. Новая колония будет создана в статусе «Карантин».</span></div>';
+if(isApprox(f))h+='<div class="sp-host" style="color:#9adcff;background:rgba(69,196,255,.07);border-color:rgba(69,196,255,.32)">'+ic('alert',16)+'<span><b>Ориентировочное окно (≈).</b> Подтверждённых наблюдений для этого вида нет — сроки даны по родственным видам. Если поймаете лёт, поделитесь датой: календарь уточняется наблюдениями киперов.</span></div>';
 h+='<div class="dbtn"><button class="btn '+(watched?'btn-p':'btn-g')+'" data-act="watch" data-sp="'+esc(f[0])+'">'+ic('star',16)+(watched?'Под наблюдением ★':'Следить за видом')+'</button><button class="btn btn-c" data-act="flightMonth" data-i="'+i+'">'+ic('cal',16)+'Показать месяц лёта</button></div>';
-h+='<p class="dnote">Окно ориентировочное: разброс ±2–4 недели по широте. Массовый вылет провоцируют жара, духота и гроза — следите за погодой, а не только за календарём.</p>';
+h+='<p class="dnote">Окно ориентировочное: разброс ±2–4 недели по широте. Массовый вылет провоцируют жара, духота и гроза — следите за погодой, а не только за календарём. Данные: таблица лёта для России (muravdom.ru), реестры AntScout и AntFlights, карточки antkeeping.info.</p>';
 h+='</div><div class="mf"><button class="btn btn-g" data-act="closeModal">Закрыть</button><button class="btn btn-p" data-act="addFromFlight" data-i="'+i+'">'+ic('plus',15)+'Поймал матку — в журнал</button></div>';
 return h;}
 function addFromFlight(i){
 var f=FLIGHTS[i];if(!f)return;
-var g=fGenus(f),para=!!PARASITE[g],host=fHost(f);
+var g=fGenus(f),para=isParasite(f),host=fHost(f);
 var status=para?'quarantine':CLAUSTRAL[g]?'claustral':'semiclaustral';
 var notes=para?('Социальный паразит'+(host?', хозяин: '+host:'')+'. Основание только с колонией-хозяином.'):('Матка поймана после лёта ('+f[1]+').');
 var pf={species:f[0],status:status,stage:'tube',queens:1,workers:0,notes:notes};
